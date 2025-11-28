@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Student Marks Table</h3>
+
+Filter by Subject:
+<select id="subjectFilter" onchange="load()">
+  <option value="all">All</option>
+  <option value="Math">Math</option>
+  <option value="Science">Science</option>
+  <option value="English">English</option>
+</select>
+
+<table border="1" id="table" cellpadding="6" style="margin-top:10px;">
+  <thead>
+    <tr>
+      <th onclick="sort(0)">Name</th>
+      <th onclick="sort(1)">Subject</th>
+      <th onclick="sort(2)">Score</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+let data = [
+  ["Anil","Math",78],
+  ["Supriya","Science",92],
+  ["Rahul","English",66],
+  ["Vijay","Math",85],
+  ["Neha","Science",75],
+  ["Arjun","English",90]
+];
+
+function load() {
+  let s = document.getElementById("subjectFilter").value;
+  let rows = data.filter(r => s=="all" || r[1]==s);
+  let tb = document.querySelector("#table tbody");
+  tb.innerHTML = "";
+  rows.forEach(r=>{
+    tb.innerHTML += `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`;
+  });
+}
+
+function sort(col) {
+  data.sort((a,b) => a[col] > b[col] ? 1 : -1); 
+  load();
+}
+
+sort(0);
+</script>
+
+</body>
+</html>
